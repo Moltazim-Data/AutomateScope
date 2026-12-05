@@ -80,3 +80,16 @@ def test_pdf_report_is_created_in_both_languages():
     for lang in ["de", "en"]:
         pdf = build_pdf_report(scored, DEFAULT_SETTINGS, lang)
         assert pdf.startswith(b"%PDF") and len(pdf) > 10_000
+
+
+def test_business_case_numbers():
+    from automate_scope.scoring import business_case, group_overview
+    scored = score_processes(one_process())          # 10 h/month, no errors, 1 quick win
+    bc = business_case(scored)
+    assert bc["manual_fte"] == round(10 / 160, 1)
+    assert bc["manual_cost_eur_per_year"] == 10 * 12 * 35
+    assert bc["quick_wins"] == 1
+    assert bc["quick_win_share_of_savings_pct"] == 100
+    groups = group_overview(scored)
+    assert list(groups["priority_group"]) == ["Quick win", "Big bet", "Fill-in", "Not now"]
+    assert groups["processes"].sum() == 1

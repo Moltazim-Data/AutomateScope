@@ -201,3 +201,60 @@ def build_markdown_report(scored: pd.DataFrame, settings: dict, top_n: int = 10)
               "- Scores are a simple, transparent heuristic to start a discussion with the process owner.",
               "- Check data protection, licences and IT rules before building any automation."]
     return "\n".join(lines) + "\n"
+
+
+HOURS_PER_FTE_MONTH = 160  # one full-time employee works about 160 hours per month
+
+
+def business_case(scored: pd.DataFrame, settings: dict | None = None) -> dict:
+    """Problem and solution numbers for the report: cost of today vs. effect of automation."""
+    s = {**DEFAULT_SETTINGS, **(settings or {})}
+    quick = scored[scored["priority_group"] == "Quick win"]
+    manual_h = float(scored["hours_per_month"].sum())
+    rework_h = float(scored["rework_hours_per_month"].sum())
+    saved_h_year = float(scored["hours_saved_per_year"].sum())
+    savings = float(scored["savings_eur_per_year"].sum())
+    build = float(scored["build_cost_eur"].sum())
+    running = s["running_cost_eur_per_month"] * 12 * len(scored)
+
+    q_savings = float(quick["savings_eur_per_year"].sum())
+    q_build = float(quick["build_cost_eur"].sum())
+    q_running = s["running_cost_eur_per_month"] * 12 * len(quick)
+    q_net = q_savings - q_build - q_running
+
+    return {
+        # problem today
+        "manual_hours_per_month": round(manual_h, 1),
+        "manual_fte": round(manual_h / HOURS_PER_FTE_MONTH, 1),
+        "manual_cost_eur_per_year": round(manual_h * 12 * s["hourly_cost_eur"], 0),
+        "rework_hours_per_month": round(rework_h, 1),
+        "rework_cost_eur_per_year": round(rework_h * 12 * s["hourly_cost_eur"], 0),
+        "low_digital_processes": int((scored["data_digital"] <= 2).sum()),
+        "high_error_processes": int((scored["error_rate_pct"] >= 10).sum()),
+        # solution: all processes
+        "hours_saved_per_year": round(saved_h_year, 0),
+        "fte_freed": round(saved_h_year / 12 / HOURS_PER_FTE_MONTH, 1),
+        "savings_eur_per_year": round(savings, 0),
+        "build_cost_eur": round(build, 0),
+        # solution: quick wins only (the recommended first wave)
+        "quick_wins": int(len(quick)),
+        "quick_win_savings_eur_per_year": round(q_savings, 0),
+        "quick_win_build_cost_eur": round(q_build, 0),
+        "quick_win_net_year1_eur": round(q_net, 0),
+        "quick_win_roi_year1_pct": round(q_net / q_build * 100, 0) if q_build else None,
+        "quick_win_share_of_savings_pct": round(q_savings / savings * 100, 0) if savings else 0,
+        "quick_win_avg_payback_months": round(float(quick["payback_months"].mean()), 1) if len(quick) else None,
+        "all_net_year1_eur": round(savings - build - running, 0),
+    }
+
+
+def group_overview(scored: pd.DataFrame) -> pd.DataFrame:
+    """Count, savings and build cost per priority group (fixed order)."""
+    order = ["Quick win", "Big bet", "Fill-in", "Not now"]
+    g = (scored.groupby("priority_group")
+         .agg(processes=("process_name", "count"),
+              savings_eur_per_year=("savings_eur_per_year", "sum"),
+              build_cost_eur=("build_cost_eur", "sum"))
+         .reindex(order).fillna(0).reset_index())
+    g["processes"] = g["processes"].astype(int)
+    return g
