@@ -64,3 +64,10 @@ def test_sample_data_runs_and_is_sorted():
     result = score_processes(pd.read_csv("data/sample_processes.csv"))
     assert list(result["priority_score"]) == sorted(result["priority_score"], reverse=True)
     assert summary(result)["processes"] == 16
+
+
+def test_german_sample_matches_english_sample():
+    en = score_processes(pd.read_csv("data/sample_processes.csv"))
+    de = score_processes(pd.read_csv("data/sample_processes_de.csv"))
+    assert list(en["savings_eur_per_year"]) == list(de["savings_eur_per_year"])
+    assert summary(en)["quick_wins"] == summary(de)["quick_wins"]

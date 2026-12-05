@@ -13,7 +13,7 @@ You list manual business processes, and the tool estimates the time and money ea
 scores how valuable and how feasible automation would be, ranks them into an automation backlog,
 and suggests a first low-code tool (Power Automate, Power Apps, AI Builder, Power Automate Desktop).
 
-The interface is available in **German and English**.
+The interface and the example data are available in **German and English**.
 
 ### Results: KPIs, priority matrix and savings by department
 ![AutomateScope results](docs/screenshot_results.png)
@@ -100,7 +100,7 @@ One row per process (see `data/sample_processes.csv`):
 ├── automate_scope/
 │   ├── scoring.py              # all calculations (no UI code, fully testable)
 │   └── labels.py               # German and English interface text
-├── data/sample_processes.csv   # 16 synthetic example processes
+├── data/sample_processes*.csv  # 16 synthetic example processes (English and German)
 ├── docs/
 │   ├── screenshot_*.png        # screenshots of the live app
 │   └── DEMO_SCRIPT_DE.md       # 1-minute demo script in German

@@ -23,6 +23,7 @@ TEXT = {
         "matrix_help": "Top right = quick wins. Bubble size = savings per year.",
         "ranking": "Ranked automation backlog",
         "by_dept": "Savings potential by department",
+        "x_feas": "Feasibility", "y_value": "Value", "eur_year": "EUR / year",
         "download_csv": "Download ranked backlog (CSV)",
         "download_md": "Download report (Markdown)",
         "errors": "Please fix the data first:",
@@ -58,6 +59,7 @@ TEXT = {
         "matrix_help": "Oben rechts = Quick Wins. Blasengröße = Einsparung pro Jahr.",
         "ranking": "Priorisiertes Automatisierungs-Backlog",
         "by_dept": "Einsparpotenzial nach Abteilung",
+        "x_feas": "Umsetzbarkeit", "y_value": "Nutzen", "eur_year": "EUR / Jahr",
         "download_csv": "Backlog herunterladen (CSV)",
         "download_md": "Bericht herunterladen (Markdown)",
         "errors": "Bitte zuerst die Daten korrigieren:",
@@ -66,9 +68,54 @@ TEXT = {
             "**Nutzen-Score (0-100)**: 80 % Einsparung pro Jahr (im Vergleich zum größten Prozess) + 20 % Fehlerquote.  \n"
             "**Umsetzbarkeits-Score (0-100)**: klare Regeln 35 % + digitale Daten 30 % + wenige Ausnahmen 20 % + wenige Systeme 15 %.  \n"
             "**Prioritäts-Score** = 60 % Nutzen + 40 % Umsetzbarkeit.  \n"
-            "**Gruppen**: Quick Win (Nutzen und Umsetzbarkeit mindestens 50), Big Bet (hoher Nutzen, schwer), "
-            "Fill-in (einfach, wenig Nutzen), Not now (später).  \n"
+            "**Gruppen**: Quick Win (Nutzen und Umsetzbarkeit mindestens 50), Großes Projekt (hoher Nutzen, schwer), "
+            "Nebenbei (einfach, wenig Nutzen), Später.  \n"
             "**Amortisation** = Entwicklungskosten / (monatliche Einsparung - laufende Kosten)."
         ),
     },
+}
+
+# Column headers shown in the tables (the data itself keeps the English column names)
+COLUMNS = {
+    "en": {
+        "process_id": "ID", "process_name": "Process", "department": "Department",
+        "minutes_per_run": "Minutes per run", "runs_per_month": "Runs per month",
+        "error_rate_pct": "Error rate %", "rule_based": "Rule-based (1-5)",
+        "data_digital": "Data digital (1-5)", "exceptions": "Exceptions (1-5)",
+        "systems_count": "Systems", "input_type": "Input type",
+        "priority_group": "Group", "priority_score": "Priority score",
+        "value_score": "Value score", "feasibility_score": "Feasibility score",
+        "hours_per_month": "Hours / month", "savings_eur_per_year": "Savings / year",
+        "build_cost_eur": "Build cost", "payback_months": "Payback (months)",
+        "suggested_tool": "Suggested tool",
+    },
+    "de": {
+        "process_id": "ID", "process_name": "Prozess", "department": "Abteilung",
+        "minutes_per_run": "Minuten pro Durchlauf", "runs_per_month": "Durchläufe pro Monat",
+        "error_rate_pct": "Fehlerquote %", "rule_based": "Regelbasiert (1-5)",
+        "data_digital": "Daten digital (1-5)", "exceptions": "Ausnahmen (1-5)",
+        "systems_count": "Systeme", "input_type": "Eingabeart",
+        "priority_group": "Gruppe", "priority_score": "Prioritäts-Score",
+        "value_score": "Nutzen-Score", "feasibility_score": "Umsetzbarkeits-Score",
+        "hours_per_month": "Stunden / Monat", "savings_eur_per_year": "Einsparung / Jahr",
+        "build_cost_eur": "Entwicklungskosten", "payback_months": "Amortisation (Monate)",
+        "suggested_tool": "Empfohlenes Tool",
+    },
+}
+
+# Priority groups as shown on screen (calculations use the English names)
+GROUPS = {
+    "en": {"Quick win": "Quick win", "Big bet": "Big bet", "Fill-in": "Fill-in", "Not now": "Not now"},
+    "de": {"Quick win": "Quick Win", "Big bet": "Großes Projekt", "Fill-in": "Nebenbei", "Not now": "Später"},
+}
+
+# Tool suggestions in German
+TOOLS_DE = {
+    "Simplify the process first": "Zuerst den Prozess vereinfachen",
+    "Power Apps + Power Automate": "Power Apps + Power Automate",
+    "Power Automate (+ Power BI report)": "Power Automate (+ Power-BI-Bericht)",
+    "Power Automate (+ AI Builder for classification)": "Power Automate (+ AI Builder zur Klassifizierung)",
+    "AI Builder document processing + Power Automate": "AI Builder Dokumentverarbeitung + Power Automate",
+    "Power Automate Desktop (RPA)": "Power Automate Desktop (RPA)",
+    "Power Automate with connectors / API": "Power Automate mit Konnektoren / API",
 }
