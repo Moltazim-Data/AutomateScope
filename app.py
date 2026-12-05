@@ -2,6 +2,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from automate_scope.report_pdf import build_pdf_report
 from automate_scope.labels import COLUMNS, GROUPS, TEXT, TOOLS_DE
 from automate_scope.scoring import (DEFAULT_SETTINGS, INPUT_TYPES, build_markdown_report,
                                     score_processes, summary, validate_processes)
@@ -125,8 +126,11 @@ st.dataframe(view[show], width="stretch", hide_index=True,
 with st.expander(T["how"]):
     st.markdown(T["how_text"])
 
-d1, d2 = st.columns(2)
+d1, d2, d3 = st.columns(3)
 d1.download_button(T["download_csv"], scored.to_csv(index=False).encode("utf-8"),
                    "automatescope_backlog.csv", "text/csv")
 d2.download_button(T["download_md"], build_markdown_report(scored, settings),
                    "automatescope_report.md", "text/markdown")
+d3.download_button(T["download_pdf"], build_pdf_report(scored, settings, L),
+                   "AutomateScope_Bericht.pdf" if L == "de" else "AutomateScope_Report.pdf",
+                   "application/pdf", type="primary")

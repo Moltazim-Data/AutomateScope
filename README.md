@@ -42,8 +42,10 @@ first, not the most valuable one. AutomateScope gives a simple, transparent firs
 - KPI cards: manual hours, hours saved, potential savings, number of quick wins
 - Priority matrix (value vs. feasibility) and savings by department
 - Ranked backlog with payback time and a suggested tool
-- Download the backlog as CSV and a summary report as Markdown
-- 8 automated tests and CI with GitHub Actions
+- Download the backlog as CSV and a summary report as **PDF** (German or English) or Markdown
+- 10 automated tests and CI with GitHub Actions
+
+Example PDF report: [docs/sample_report_de.pdf](docs/sample_report_de.pdf)
 
 ## Quick start
 
@@ -99,10 +101,12 @@ One row per process (see `data/sample_processes.csv`):
 ├── app.py                      # Streamlit interface
 ├── automate_scope/
 │   ├── scoring.py              # all calculations (no UI code, fully testable)
-│   └── labels.py               # German and English interface text
+│   ├── labels.py               # German and English interface text
+│   └── report_pdf.py           # PDF report (KPIs, priority matrix, top processes)
 ├── data/sample_processes*.csv  # 16 synthetic example processes (English and German)
 ├── docs/
 │   ├── screenshot_*.png        # screenshots of the live app
+│   ├── sample_report_de.pdf    # example PDF report (German)
 │   └── DEMO_SCRIPT_DE.md       # 1-minute demo script in German
 ├── tests/test_scoring.py
 └── .github/workflows/tests.yml

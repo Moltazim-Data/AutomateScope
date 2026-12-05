@@ -71,3 +71,12 @@ def test_german_sample_matches_english_sample():
     de = score_processes(pd.read_csv("data/sample_processes_de.csv"))
     assert list(en["savings_eur_per_year"]) == list(de["savings_eur_per_year"])
     assert summary(en)["quick_wins"] == summary(de)["quick_wins"]
+
+
+def test_pdf_report_is_created_in_both_languages():
+    from automate_scope.report_pdf import build_pdf_report
+    from automate_scope.scoring import DEFAULT_SETTINGS
+    scored = score_processes(pd.read_csv("data/sample_processes_de.csv"))
+    for lang in ["de", "en"]:
+        pdf = build_pdf_report(scored, DEFAULT_SETTINGS, lang)
+        assert pdf.startswith(b"%PDF") and len(pdf) > 10_000

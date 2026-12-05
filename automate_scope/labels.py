@@ -26,6 +26,7 @@ TEXT = {
         "x_feas": "Feasibility", "y_value": "Value", "eur_year": "EUR / year",
         "download_csv": "Download ranked backlog (CSV)",
         "download_md": "Download report (Markdown)",
+        "download_pdf": "Download report (PDF)",
         "errors": "Please fix the data first:",
         "how": "How the scores work",
         "how_text": (
@@ -62,6 +63,7 @@ TEXT = {
         "x_feas": "Umsetzbarkeit", "y_value": "Nutzen", "eur_year": "EUR / Jahr",
         "download_csv": "Backlog herunterladen (CSV)",
         "download_md": "Bericht herunterladen (Markdown)",
+        "download_pdf": "Bericht herunterladen (PDF)",
         "errors": "Bitte zuerst die Daten korrigieren:",
         "how": "So funktionieren die Scores",
         "how_text": (
