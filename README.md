@@ -4,6 +4,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 
+**Live demo:** [automatescope.streamlit.app](https://automatescope.streamlit.app/)
+
 **Which processes should we automate first?**
 
 AutomateScope is a lightweight Streamlit tool for digital transformation and low-code teams.
@@ -13,7 +15,14 @@ and suggests a first low-code tool (Power Automate, Power Apps, AI Builder, Powe
 
 The interface is available in **German and English**.
 
-![AutomateScope screenshot](docs/screenshot.png)
+### Results: KPIs, priority matrix and savings by department
+![AutomateScope results](docs/screenshot_results.png)
+
+### Ranked automation backlog (German interface)
+![AutomateScope backlog in German](docs/screenshot_backlog_de.png)
+
+### Input: process list and adjustable assumptions
+![AutomateScope input](docs/screenshot_input.png)
 
 ## Why
 
@@ -93,7 +102,7 @@ One row per process (see `data/sample_processes.csv`):
 │   └── labels.py               # German and English interface text
 ├── data/sample_processes.csv   # 16 synthetic example processes
 ├── docs/
-│   ├── screenshot.png
+│   ├── screenshot_*.png        # screenshots of the live app
 │   └── DEMO_SCRIPT_DE.md       # 1-minute demo script in German
 ├── tests/test_scoring.py
 └── .github/workflows/tests.yml
@@ -123,6 +132,8 @@ Man erfasst manuelle Prozesse (Dauer, Häufigkeit, Fehlerquote, wie regelbasiert
 Das Tool berechnet Zeit- und Kosteneinsparung, bewertet Nutzen und Umsetzbarkeit, erstellt ein
 priorisiertes Automatisierungs-Backlog mit Amortisationszeit und schlägt ein passendes Low-Code-Tool vor
 (Power Automate, Power Apps, AI Builder, Power Automate Desktop). Die Oberfläche gibt es auf Deutsch und Englisch.
+
+Live-Demo: [automatescope.streamlit.app](https://automatescope.streamlit.app/)
 
 Die Beispieldaten sind synthetisch. Die Ergebnisse sind Schätzungen als Diskussionsbasis.
 
